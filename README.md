@@ -6,63 +6,34 @@
 
 The National Deep Sea Center in Qingdao, Shandong, China, collected these measurements during a dive of the Jiaolong deep-sea manned submersible (DSMS) on March 19, 2017. The dataset supports research on real-time safety assessment (RTSA) of dynamic systems. Measurement units are withheld.
 
-## Choosing a V2 file
+## V2 sample order
 
-Use **V2-Original** for online evaluation in the original stream order. This is the former `Jiaolong_DSMS_V2.csv` with a new filename and unchanged contents. **V2-Init51** and **V2-Init67** offer two alternative sample orders for experiments with a preselected initial labeled set.
+All three files contain the same 30,000 samples with 24 features each. Labels 0, 1, and 2 occur 10,512, 10,974, and 8,514 times, respectively.
 
-All three files contain the same 30,000 observations. Each row has 24 monitored variables and a `Label` value. The full dataset contains 10,512 observations with label 0, 10,974 with label 1, and 8,514 with label 2. Only the row order differs.
+Use **V2-Original** for chronological evaluation. To reduce class imbalance in the initial 200 labeled samples, **Init51** and **Init67** move 51 and 67 later samples into that set. The remaining 29,800 samples retain their relative order for online evaluation.
 
-### Class counts in the first 200 samples
+**Label counts in the first 200 samples**
 
-| CSV file | Label 0 | Label 1 | Label 2 |
-| --- | ---: | ---: | ---: |
-| [Jiaolong_DSMS_V2-Original.csv](./Jiaolong_DSMS_V2-Original.csv) | 97 | 1 | 102 |
-| [Jiaolong_DSMS_V2-Init51.csv](./Jiaolong_DSMS_V2-Init51.csv) | 55 | 43 | 102 |
-| [Jiaolong_DSMS_V2-Init67.csv](./Jiaolong_DSMS_V2-Init67.csv) | 30 | 68 | 102 |
+| CSV file | Rows moved (original → new) | Label 0 | Label 1 | Label 2 |
+| --- | --- | ---: | ---: | ---: |
+| [V2-Original](./Jiaolong_DSMS_V2-Original.csv) | None | 97 | 1 | 102 |
+| [V2-Init51](./Jiaolong_DSMS_V2-Init51.csv) | 18,899–18,949 → 139–189 | 55 | 43 | 102 |
+| [V2-Init67](./Jiaolong_DSMS_V2-Init67.csv) | 21,099–21,165 → 100–166 | 30 | 68 | 102 |
 
-### Initialization and online evaluation
-
-Only one of the first 200 observations in V2-Original has label 1. To reduce this initial class imbalance and improve coverage across safety levels, V2-Init51 and V2-Init67 bring selected observations from later in the stream into the initial labeled set. Under this protocol, the model uses the first 200 samples for initialization and the remaining 29,800 for online evaluation in their original relative order.
-
-**初始化与在线评估**　原始数据流的前 200 条样本中，只有 1 条的标签为 1，类别分布严重不均衡。为使各安全等级在模型初始化阶段都有足够的样本，V2-Init51 和 V2-Init67 分别从数据流后段预先选取 51 条和 67 条样本，与早期样本共同构成包含 200 条样本的初始标注集。其余 29,800 条样本保持原有相对时序，用于在线评估。
-
-Each variant moves one contiguous block of rows from V2-Original. Row numbers start at 1 and exclude the header. The order within each block stays the same.
-
-| Variant | Rows in V2-Original | Rows after the move | Labels in the moved block |
-| --- | ---: | ---: | --- |
-| V2-Init51 | 18,899–18,949 | 139–189 | 9 with label 0 and 42 with label 1 |
-| V2-Init67 | 21,099–21,165 | 100–166 | 67 with label 1 |
-
-The choice of file changes which observations enter both initialization and evaluation. Report the filename and initialization size when sharing results. For strictly chronological evaluation, use V2-Original.
+Row numbers start at 1 and exclude the header.
 
 ## V2 monitored variables
 
-| Monitored Variable                             | Chinese description            |
-| --- | --- |
-| Roll Angle of Motion Sensor      | 运动传感器横倾角          |
-| Pitch Angle of Motion Sensor     | 运动传感器纵倾角          |
-| Yaw Angle of Motion Sensor       | 运动传感器航向角          |
-| Velocity in Bow Direction of Motion Sensor | 运动传感器艏向速度        |
-| Roll Velocity of Motion Sensor   | 运动传感器横摇速度        |
-| Pitch Velocity of Motion Sensor  | 运动传感器纵倾速度        |
-| Salinity                         | 盐度                       |
-| Temperature                      | 温度                       |
-| Depth                            | 深度                       |
-| Velocity                         | 速度                       |
-| Thrust in X-axis                 | x轴向推力                 |
-| Thrust in Y-axis                 | y轴向推力                 |
-| Thrust in Z-axis                 | z轴向推力                 |
-| Moment about X-axis              | 绕X轴力矩                 |
-| Moment about Y-axis              | 绕Y轴力矩                 |
-| Moment about Z-axis              | 绕Z轴力矩                 |
-| Oxygen Concentration             | 氧气浓度                   |
-| Carbon Dioxide Concentration     | 二氧化碳浓度               |
-| Cabin Pressure                   | 舱内压力                   |
-| Cabin Temperature                | 舱内温度                   |
-| Cabin Humidity                   | 舱内湿度                   |
-| Emergency Hydraulic Source Pressure | 应急液压源压力           |
-| Backup 2                         | 备份2                     |
-| Backup 3                         | 备份3                     |
+| Columns 1–8 | Columns 9–16 | Columns 17–24 |
+| --- | --- | --- |
+| Roll Angle of Motion Sensor | Depth | Oxygen Concentration |
+| Pitch Angle of Motion Sensor | Velocity | Carbon Dioxide Concentration |
+| Yaw Angle of Motion Sensor | Thrust in X-axis | Cabin Pressure |
+| Velocity in Bow Direction of Motion Sensor | Thrust in Y-axis | Cabin Temperature |
+| Roll Velocity of Motion Sensor | Thrust in Z-axis | Cabin Humidity |
+| Pitch Velocity of Motion Sensor | Moment about X-axis | Emergency Hydraulic Source Pressure |
+| Salinity | Moment about Y-axis | Backup 2 |
+| Temperature | Moment about Z-axis | Backup 3 |
 
 ## Safety levels
 
