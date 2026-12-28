@@ -63,7 +63,8 @@ Row numbers start at 1 and exclude the header.
   year={2022},
   doi={10.1109/TNNLS.2022.3222265},
   publisher={IEEE}
-}
+} 
+
 @INPROCEEDINGS{10295743,
   author={Liu, Zeyi and Hu, Songqiao and He, Xiao},
   booktitle={2023 CAA Symposium on Fault Detection, Supervision and Safety for Technical Processes (SAFEPROCESS)},
