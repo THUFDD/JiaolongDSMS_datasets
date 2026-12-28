@@ -10,7 +10,9 @@ The National Deep Sea Center in Qingdao, Shandong, China, collected these measur
 
 All three versions contain the same 30,000 samples with 24 features each. Labels 0, 1, and 2 occur 10,512, 10,974, and 8,514 times, respectively.
 
-**V2-Original** preserves the original stream order. To reduce class imbalance in the initial set of 200 labeled samples, **V2-Init51** and **V2-Init67** bring in 51 and 67 samples from later in the stream, respectively. In all three versions, the remaining 29,800 samples retain their relative order for online evaluation.
+**V2-Original** preserves the original stream order. **V2-Init51** and **V2-Init67** move 51 and 67 samples, respectively, from later in the stream into the first 200 positions.
+
+The original data stream exhibits severe class imbalance in its early stages. To ensure that each safety level was adequately represented during model initialization, we preselected samples from different safety levels to form the initial labeled set of 200 samples in the V2-Init51 and V2-Init67 experiments. We then evaluated the model online using the remaining 29,800 samples in their original relative order.
 
 **Label counts in the first 200 samples**
 
