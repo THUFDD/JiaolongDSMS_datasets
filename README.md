@@ -6,11 +6,11 @@
 
 The National Deep Sea Center in Qingdao, Shandong, China, collected these measurements during a dive of the Jiaolong deep-sea manned submersible (DSMS) on March 19, 2017. The dataset supports research on real-time safety assessment (RTSA) of dynamic systems. Measurement units are withheld.
 
-## V2 sample order
+## Choosing a V2 file
 
-All three files contain the same 30,000 samples with 24 features each. Labels 0, 1, and 2 occur 10,512, 10,974, and 8,514 times, respectively.
+All three versions contain the same 30,000 samples with 24 features each. Labels 0, 1, and 2 occur 10,512, 10,974, and 8,514 times, respectively.
 
-Use **V2-Original** for chronological evaluation. To reduce class imbalance in the initial 200 labeled samples, **Init51** and **Init67** move 51 and 67 later samples into that set. The remaining 29,800 samples retain their relative order for online evaluation.
+**V2-Original** preserves the original stream order. To reduce class imbalance in the initial set of 200 labeled samples, **V2-Init51** and **V2-Init67** bring in 51 and 67 samples from later in the stream, respectively. In all three versions, the remaining 29,800 samples retain their relative order for online evaluation.
 
 **Label counts in the first 200 samples**
 
