@@ -1,19 +1,48 @@
+# Jiaolong DSMS datasets
+
 <div align="center">
     <img src="https://github.com/songqiaohu/pictureandgif/blob/main/jiaolong-1.png?raw=true" width="50%">
 </div>
 
-### Background：
-The data (Jiaolong_DSMS_V2.csv) was collected and provided by the National Deep Sea Center in Qingdao, Shandong, China. The initial data was collected in the exploration task for the JiaoLong Deep-sea Manned Submersible on March 19, 2017. The form of data is the multi-variate time series with around 24 features. We hide the measurement units of all the variables. We aim to provide a benchmark dataset for real-time safety assessment (RTSA) methods of dynamic systems, enabling researchers to conduct their research effectively.
+The National Deep Sea Center in Qingdao, Shandong, China, collected these measurements during a dive of the Jiaolong deep-sea manned submersible (DSMS) on March 19, 2017. The dataset supports research on real-time safety assessment (RTSA) of dynamic systems. Measurement units are withheld.
 
-### Variable Description: 
+## Choosing a V2 file
 
+Use **V2-Original** for online evaluation in the original stream order. This is the former `Jiaolong_DSMS_V2.csv` with a new filename and unchanged contents. **V2-Init51** and **V2-Init67** offer two alternative sample orders for experiments with a preselected initial labeled set.
 
-| Monitored Variable                             | Explanations in Chinese            |
-|:-------------------------------:|:----:|
+All three files contain the same 30,000 observations. Each row has 24 monitored variables and a `Label` value. The full dataset contains 10,512 observations with label 0, 10,974 with label 1, and 8,514 with label 2. Only the row order differs.
+
+### Class counts in the first 200 samples
+
+| CSV file | Label 0 | Label 1 | Label 2 |
+| --- | ---: | ---: | ---: |
+| [Jiaolong_DSMS_V2-Original.csv](./Jiaolong_DSMS_V2-Original.csv) | 97 | 1 | 102 |
+| [Jiaolong_DSMS_V2-Init51.csv](./Jiaolong_DSMS_V2-Init51.csv) | 55 | 43 | 102 |
+| [Jiaolong_DSMS_V2-Init67.csv](./Jiaolong_DSMS_V2-Init67.csv) | 30 | 68 | 102 |
+
+### Initialization and online evaluation
+
+Only one of the first 200 observations in V2-Original has label 1. To reduce this initial class imbalance and improve coverage across safety levels, V2-Init51 and V2-Init67 bring selected observations from later in the stream into the initial labeled set. Under this protocol, the model uses the first 200 samples for initialization and the remaining 29,800 for online evaluation in their original relative order.
+
+**初始化与在线评估**　原始数据流的前 200 条样本中，只有 1 条的标签为 1，类别分布严重不均衡。为使各安全等级在模型初始化阶段都有足够的样本，V2-Init51 和 V2-Init67 分别从数据流后段预先选取 51 条和 67 条样本，与早期样本共同构成包含 200 条样本的初始标注集。其余 29,800 条样本保持原有相对时序，用于在线评估。
+
+Each variant moves one contiguous block of rows from V2-Original. Row numbers start at 1 and exclude the header. The order within each block stays the same.
+
+| Variant | Rows in V2-Original | Rows after the move | Labels in the moved block |
+| --- | ---: | ---: | --- |
+| V2-Init51 | 18,899–18,949 | 139–189 | 9 with label 0 and 42 with label 1 |
+| V2-Init67 | 21,099–21,165 | 100–166 | 67 with label 1 |
+
+The choice of file changes which observations enter both initialization and evaluation. Report the filename and initialization size when sharing results. For strictly chronological evaluation, use V2-Original.
+
+## V2 monitored variables
+
+| Monitored Variable                             | Chinese description            |
+| --- | --- |
 | Roll Angle of Motion Sensor      | 运动传感器横倾角          |
 | Pitch Angle of Motion Sensor     | 运动传感器纵倾角          |
 | Yaw Angle of Motion Sensor       | 运动传感器航向角          |
-| Velocity in Bow Direction        | 运动传感器艏向速度        |
+| Velocity in Bow Direction of Motion Sensor | 运动传感器艏向速度        |
 | Roll Velocity of Motion Sensor   | 运动传感器横摇速度        |
 | Pitch Velocity of Motion Sensor  | 运动传感器纵倾速度        |
 | Salinity                         | 盐度                       |
@@ -35,23 +64,15 @@ The data (Jiaolong_DSMS_V2.csv) was collected and provided by the National Deep 
 | Backup 2                         | 备份2                     |
 | Backup 3                         | 备份3                     |
 
+## Safety levels
 
-### Label Description:
-  | Safety Level                            | Descriptions            |
-|:-------------------------------:|:----:|
-|  **Level I**     | DSMS is currently in *safety* state. There are no safety risks from the external environment and the system is in a healthy state internally.          |
-|  **Level II**     | DSMS is currently operating in a *mildly unsafe* state. There may be safety risks in the external environment or controllable abnormalities within the system.      |
-|  **Level III**       | DSMS is currently operating in an *unsafe* state. There are certain safety risks in the external environment or dangerous abnormalities inside the system.        |
-  
-### Dataset Description:
-| Number of monitored variables  | 24     |
-|:-------------------------------:|:----:|
-| Number of safety levels         | 3      |
-| Number of time points          | 30000 |
-| Imbalance ratio (I: II: III)   | 10512 : 10985 : 8503 |
+| Safety level | Description |
+| --- | --- |
+| **Level I** | The submersible is operating safely. The internal system is healthy and the external environment poses no safety risks. |
+| **Level II** | The submersible is in a mildly unsafe state. External risks or controllable internal abnormalities may be present. |
+| **Level III** | The submersible is in an unsafe state. External risks or internal abnormalities may endanger the system. |
 
-
-### Visualization:
+## Visualization
 
 <div align="center">
     <img src="https://github.com/songqiaohu/pictureandgif/blob/main/variable-1.png?raw=true" width="50%">
@@ -61,7 +82,7 @@ The data (Jiaolong_DSMS_V2.csv) was collected and provided by the National Deep 
     <img src="https://github.com/songqiaohu/pictureandgif/blob/main/Jiaolong_dataset-1.png?raw=true" width="50%">
 </div>
 
-### Citation
+## Citation
 
 ```
 @article{liu2022OABL,
@@ -74,8 +95,8 @@ The data (Jiaolong_DSMS_V2.csv) was collected and provided by the National Deep 
 }
 @INPROCEEDINGS{10295743,
   author={Liu, Zeyi and Hu, Songqiao and He, Xiao},
-  booktitle={2023 CAA Symposium on Fault Detection, Supervision and Safety for Technical Processes (SAFEPROCESS)}, 
-  title={Real-time Safety Assessment of Dynamic Systems in Non-stationary Environments: A Review of Methods and Techniques}, 
+  booktitle={2023 CAA Symposium on Fault Detection, Supervision and Safety for Technical Processes (SAFEPROCESS)},
+  title={Real-time Safety Assessment of Dynamic Systems in Non-stationary Environments: A Review of Methods and Techniques},
   year={2023},
   volume={},
   number={},
@@ -83,7 +104,7 @@ The data (Jiaolong_DSMS_V2.csv) was collected and provided by the National Deep 
   doi={10.1109/SAFEPROCESS58597.2023.10295743}}
 ```
 
-### Notes: 
-- We are from the research group of THU-FDD, Department of Automation, Tsinghua University. For more information, please feel free to contact us! Emails: liuzy21@mails.tsinghua.edu.cn, hsq23@mails.tsinghua.edu.cn.
+## Notes
 
-- We have updated a newer version of the dataset (Version 2) on October 27, 2023. Compared with the previous version (Version 1), it contains more monitoring variables and more detailed descriptions.
+- V2 was released on October 27, 2023. It includes more monitored variables and more detailed descriptions than [V1](./Jiaolong_DSMS_V1.csv).
+- For questions, contact the THU-FDD research group, Department of Automation, Tsinghua University, at liuzy21@mails.tsinghua.edu.cn or hsq23@mails.tsinghua.edu.cn.
